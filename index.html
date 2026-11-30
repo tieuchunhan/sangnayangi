@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7ed">
+<title>Ăn sáng vui vẻ - Sáng nay ăn gì?</title>
+<style>
+:root{--ink:#263653;--orange:#ff824d;--pink:#ff6392;--cream:#fff9ed;--mint:#c9f4df}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff8e9;padding:22px}
+.wrap{max-width:1050px;margin:auto}
+header{text-align:center;margin:8px 0 22px}
+.badge{display:inline-block;background:#fff;border:1px solid #ffe0c9;border-radius:99px;padding:7px 14px;font-size:12px;font-weight:800;letter-spacing:1px;color:#ed7042}
+h1{font-size:clamp(28px,5vw,46px);margin:12px 0 5px;line-height:1.1}
+.subtitle{color:#69758b;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:22px;align-items:start}
+.card{background:#fff;border:2px solid #e8f1ff;border-radius:24px;padding:22px;box-shadow:0 6px 0 #e8eef8}
+.wheel-area{display:flex;justify-content:center;align-items:center;position:relative;padding:8px 0 2px}
+.pointer{position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:34px solid #243047;filter:drop-shadow(0 3px 2px #0002)}
+#wheel{width:min(100%,520px);height:auto;display:block;filter:drop-shadow(0 12px 14px rgba(44,54,76,.16))}
+.spin-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:112px;height:112px;border-radius:50%;border:7px solid white;background:linear-gradient(145deg,#ff9a58,#ff547e);color:#fff;font-size:17px;font-weight:900;box-shadow:0 5px 0 #d84e63,0 8px 18px #d84e6344;cursor:pointer;z-index:2}
+.spin-center:active{transform:translate(-50%,-47%);box-shadow:0 2px 0 #d84e63}
+.spin-center:disabled{opacity:.7;cursor:wait}
+.result{margin:17px auto 0;text-align:center;background:#fff0d8;border:2px solid #ffd08a;border-radius:18px;padding:14px;max-width:540px}
+.result small{display:block;color:#9a6b52;font-weight:700;letter-spacing:.8px}
+#resultText{font-size:clamp(21px,3vw,29px);font-weight:900;color:#ec6547;margin-top:4px;min-height:35px}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+h2{font-size:20px;margin:0}
+.count{background:#eef6ff;color:#4773a6;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800}
+.help{font-size:13px;color:#778197;margin:0 0 12px;line-height:1.5}
+textarea{width:100%;min-height:220px;resize:vertical;border:1.5px solid #e5eaf2;border-radius:16px;padding:14px;font:inherit;font-size:15px;line-height:1.65;color:var(--ink);outline:none;background:#fbfcff}
+textarea:focus{border-color:#ff9a75;box-shadow:0 0 0 3px #ff9a7522}
+.actions{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+button.secondary{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;background:#eef2f8;color:#46536b}
+button.primary{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;background:#26354e;color:#fff}
+button:hover{filter:brightness(.97)}
+.crew{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,5vw,48px);margin:0 auto 20px;flex-wrap:wrap}
+.crew-item{width:104px;text-align:center;position:relative}
+.crew-item img{width:78px;height:78px;object-fit:cover;border-radius:50%;border:5px solid #fff;outline:3px solid #ffbd69;box-shadow:0 4px 0 #f4d9b5}
+.crew-item:nth-child(2) img{outline-color:#7bd9c1}
+.crew-item:nth-child(3) img{outline-color:#91c5ff}
+.crew-item span{display:block;margin-top:9px;font-size:11px;font-weight:900;line-height:1.2;color:#52617a;background:#fff;border-radius:99px;padding:6px 5px;border:1px solid #e8edf5}
+footer{text-align:center;color:#9aa3b3;font-size:12px;margin:18px 0 4px}
+@media(max-width:760px){body{padding:14px}.layout{grid-template-columns:1fr}.card{padding:17px}.spin-center{width:88px;height:88px;font-size:14px;border-width:6px}.wheel-area{padding-top:10px}.crew{gap:12px}.crew-item{width:92px}.crew-item img{width:68px;height:68px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">VÒNG QUAY MAY MẮN</span>
+  <h1>🍳 Ăn sáng vui vẻ - Sáng nay ăn gì?</h1>
+  <p class="subtitle">Nhấn nút ở giữa và để Chiếc Nón Kỳ Diệu chọn món ăn sáng!</p>
+  <p class="subtitle" id="dateTime" style="margin-top:9px;font-weight:700;color:#ed7042"></p>
+</header>
+<div class="crew" aria-label="Nhóm cổ động viên ăn sáng">
+  <div class="crew-item"><img src="assets/avatar-1.jpeg" alt="Ảnh đại diện cổ động viên"><span>ĐÓI QUÁ RỒI!</span></div>
+  <div class="crew-item"><img src="assets/avatar-2.jpeg" alt="Ảnh đại diện cổ động viên"><span>CHỐT MÓN ĐI!</span></div>
+  <div class="crew-item"><img src="assets/avatar-3.jpeg" alt="Ảnh đại diện cổ động viên"><span>ĂN GÌ CŨNG ĐƯỢC 😄</span></div>
+</div>
+<main class="layout">
+  <section class="card">
+    <div class="wheel-area">
+      <div class="pointer"></div>
+      <canvas id="wheel" width="700" height="700" aria-label="Vòng quay lựa chọn món ăn"></canvas>
+      <button class="spin-center" id="spinBtn">QUAY<br>NGAY!</button>
+    </div>
+    <div class="result">
+      <small>✨ MÓN ĂN ĐƯỢC CHỌN ✨</small>
+      <div id="resultText">Bạn muốn ăn gì nào?</div>
+      <div id="spinTime" style="margin-top:7px;font-size:13px;color:#778197">Chưa quay</div>
+    </div>
+  </section>
+  <aside class="card">
+    <div class="panel-title"><h2>🥐 Danh sách món ăn</h2><span class="count" id="count">7 món</span></div>
+    <p class="help">ANH CHỊ EM CẬP NHẬT DANH SÁCH MÓN ĂN Ở ĐÂY</p>
+    <textarea id="foodList" spellcheck="false">Phở bò
+Bún bò
+Bánh mì
+Bún riêu
+Hủ tiếu
+Mì Quảng
+Bánh cuốn</textarea>
+    <div class="actions">
+      <button class="primary" id="updateBtn">Cập nhật vòng quay</button>
+      <button class="secondary" id="sampleBtn">Danh sách mẫu</button>
+    </div>
+  </aside>
+</main>
+<footer>CHIẾC NÓN KỲ DIỆU • MINI APP ĂN SÁNG</footer>
+</div>
+<script>
+const canvas=document.getElementById('wheel'),ctx=canvas.getContext('2d');
+const textarea=document.getElementById('foodList'),spinBtn=document.getElementById('spinBtn');
+const resultText=document.getElementById('resultText'),count=document.getElementById('count');
+const dateTime=document.getElementById('dateTime'),spinTime=document.getElementById('spinTime');
+const viTime=new Intl.DateTimeFormat('vi-VN',{dateStyle:'full',timeStyle:'medium'});
+function updateClock(){dateTime.textContent=viTime.format(new Date());}
+updateClock();setInterval(updateClock,1000);
+const colors=['#ff8a65','#ffd166','#72d6bd','#73b8f5','#b49af5','#ff8fba','#a6d96a','#ffb86b','#78c7c9','#f28b82','#9fa8da','#f6bd60'];
+let foods=[],rotation=0,spinning=false;
+const cx=350,cy=350,r=330;
+function getFoods(){return textarea.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
+function draw(){
+  const n=foods.length;ctx.clearRect(0,0,700,700);
+  if(!n){ctx.fillStyle='#e8edf5';ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();return}
+  const arc=Math.PI*2/n;
+  for(let i=0;i<n;i++){
+    const start=rotation+i*arc-Math.PI/2,end=start+arc;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();
+    ctx.fillStyle=colors[i%colors.length];ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.stroke();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(start+arc/2);
+    ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#243047';
+    let label=foods[i];ctx.font=`800 ${n>12?19:n>9?22:25}px "Segoe UI",sans-serif`;
+    if(label.length>19)label=label.slice(0,18)+'…';
+    ctx.shadowColor='#ffffff88';ctx.shadowBlur=3;
+    ctx.fillText(label,r-27,0);ctx.restore();
+  }
+  ctx.beginPath();ctx.arc(cx,cy,r+2,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=10;ctx.stroke();
+}
+function update(){
+  const next=getFoods();
+  if(next.length<2){alert('Vui lòng nhập ít nhất 2 món ăn, mỗi món một dòng nhé!');return false}
+  foods=next;count.textContent=foods.length+' món';resultText.textContent='Sẵn sàng quay chưa?';rotation=0;draw();return true;
+}
+document.getElementById('updateBtn').addEventListener('click',update);
+document.getElementById('sampleBtn').addEventListener('click',()=>{
+ textarea.value='Phở bò\nBún bò\nBánh mì\nBún riêu\nHủ tiếu\nMì Quảng\nBánh cuốn';update();
+});
+spinBtn.addEventListener('click',()=>{
+ if(spinning)return;
+ if(!foods.length&&!update())return;
+ spinning=true;spinBtn.disabled=true;resultText.textContent='Đang quay...';
+ const n=foods.length,arc=2*Math.PI/n;
+ const winner=Math.floor(Math.random()*n);
+ // Pointer is at the top. Place the center of the winning slice beneath it.
+ const target=- (winner+0.5)*arc;
+ const current=((rotation%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+ let delta=target-current;while(delta<0)delta+=2*Math.PI;
+ const start=rotation,finish=rotation+delta+Math.PI*2*(5+Math.floor(Math.random()*3));
+ const duration=4800+Math.random()*700,begin=performance.now();
+ function frame(now){
+  const t=Math.min(1,(now-begin)/duration),ease=1-Math.pow(1-t,5);
+  rotation=start+(finish-start)*ease;draw();
+  if(t<1)requestAnimationFrame(frame);
+  else{
+   rotation=finish;draw();spinning=false;spinBtn.disabled=false;
+   // Derive the segment under the pointer from the final wheel angle.
+   const normalized=(((-rotation%(2*Math.PI))+2*Math.PI)%(2*Math.PI));
+   const index=Math.floor(normalized/arc)%n;
+   resultText.textContent=foods[index]+'! 🎉';
+  }
+ }
+ requestAnimationFrame(frame);
+});
+update();
+</script>
+</body>
+</html>
